@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --cream: #FDF8F3;
+        --warm-gray: #F5F2ED;
+        --beige-light: #E8DCC6;
+        --beige: #8A7968;
+        --beige-dark: #6B5B4F;
+        --gold: #C9A876;
+        --dark: #0F0A06;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--cream);
+        font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+        color: var(--beige-dark);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; }
+
+      .scene { position: absolute; inset: 0; padding: 60px; display: flex; flex-direction: column; }
+      .scene.center { justify-content: center; align-items: center; text-align: center; }
+
+      .bg-gradient { background: linear-gradient(160deg, #FDF8F3 0%, #F5F2ED 50%, #E8DCC6 100%); }
+      .bg-dark { background: var(--dark); color: #fff; }
+
+      .logo { position: absolute; top: 50px; right: 60px; width: 64px; height: 64px; opacity: 0.6; }
+      .scene.dark .logo { filter: brightness(0) invert(1); opacity: 0.5; }
+
+      .eyebrow {
+        font-size: 26px; font-weight: 500; letter-spacing: 0.14em;
+        text-transform: uppercase; color: rgba(107,91,79,0.7);
+      }
+      .scene.dark .eyebrow { color: var(--gold); }
+      .gold-rule { display: block; width: 72px; height: 5px; background: var(--gold); border-radius: 9999px; margin: 18px 0 28px; transform-origin: left; }
+      .scene.center .gold-rule { margin-left: auto; margin-right: auto; }
+
+      h1 { font-size: 84px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.18; }
+      h2 { font-size: 64px; font-weight: 500; letter-spacing: -0.005em; line-height: 1.22; }
+      h3 { font-size: 40px; font-weight: 500; line-height: 1.3; }
+      .lead { font-size: 30px; font-weight: 400; line-height: 1.5; color: rgba(107,91,79,0.8); }
+
+      .gold { color: var(--gold); }
+      .white { color: #fff; }
+
+      /* S2 vertical stat stack */
+      .stat-stack { display: flex; flex-direction: column; gap: 24px; width: 100%; max-width: 800px; margin: 40px auto 0; }
+      .stat {
+        background: rgba(255,255,255,0.75); backdrop-filter: blur(6px);
+        border: 1px solid rgba(232,220,198,0.5); border-radius: 16px;
+        padding: 32px 40px; display: flex; align-items: center; justify-content: space-between;
+      }
+      .stat-num { font-size: 72px; font-weight: 500; color: var(--gold); line-height: 1; }
+      .stat-label { font-size: 26px; color: rgba(107,91,79,0.7); text-align: right; }
+
+      /* S4 vertical 1x4 stack */
+      .checks-vert { display: flex; flex-direction: column; gap: 22px; width: 100%; max-width: 920px; margin: 32px auto 0; }
+      .check {
+        background: #fff; border: 1px solid rgba(232,220,198,0.5); border-radius: 16px;
+        padding: 28px 36px; box-shadow: 0 4px 12px -2px rgba(107,91,79,0.08);
+        text-align: left;
+      }
+      .check-num { font-size: 26px; font-weight: 500; color: var(--gold); letter-spacing: 0.05em; }
+      .check h3 { margin-top: 8px; font-size: 36px; }
+      .check p { font-size: 24px; color: rgba(107,91,79,0.7); margin-top: 8px; line-height: 1.4; }
+
+      /* S5 vertical sections */
+      .s5-block { width: 100%; max-width: 920px; margin: 0 auto; }
+      .s5-block h3 { font-size: 32px; margin-bottom: 24px; color: var(--beige); }
+      .chip-list { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+      .chip { background: var(--beige-light); color: var(--beige-dark); padding: 16px 32px; border-radius: 9999px; font-size: 28px; }
+      .match-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 24px; font-size: 30px; }
+      .match-row .arrow { color: var(--gold); font-size: 32px; }
+
+      .cta-pill {
+        display: inline-block; background: var(--gold); color: #fff;
+        padding: 32px 56px; border-radius: 9999px; font-size: 36px; font-weight: 500;
+        margin-top: 40px;
+        box-shadow: 0 10px 30px -10px rgba(201,168,118,0.5);
+      }
+
+      /* subtitle pill - bottom 25% area */
+      #subtitle-pill {
+        position: absolute; left: 50%; bottom: 360px; transform: translateX(-50%);
+        background: rgba(15,10,6,0.85);
+        border: 1.5px solid var(--gold);
+        border-radius: 28px;
+        padding: 20px 36px;
+        max-width: 920px;
+        text-align: center;
+        color: #fff;
+        font-size: 38px;
+        font-weight: 500;
+        line-height: 1.35;
+        white-space: pre-line;
+        opacity: 0;
+      }
+
+      .image-wash { position: absolute; inset: 0; background-size: cover; background-position: center; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="73.7"
+      data-width="1080"
+      data-height="1920"
+    >
+      <audio
+        id="voice-audio"
+        class="clip"
+        src="./assets/voice.m4a"
+        data-start="0"
+        data-duration="73.7"
+        data-track-index="0"
+        data-volume="1"
+      ></audio>
+
+      <!-- S1 -->
+      <div id="s1" class="scene center bg-gradient clip" data-start="0" data-duration="4.2" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s1-eyebrow eyebrow">IB SCHOOL SELECTION</div>
+        <span class="s1-rule gold-rule"></span>
+        <h1 class="s1-h1">"IB가 좋다는 건<br/>알겠는데,<br/>어느 학교를<br/>보내야 할까요?"</h1>
+      </div>
+
+      <!-- S2 -->
+      <div id="s2" class="scene center bg-gradient clip" data-start="4.2" data-duration="10.3" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s2-eyebrow eyebrow">KOREA · 2026</div>
+        <span class="s2-rule gold-rule"></span>
+        <h2 class="s2-h2">한국 30여 개의<br/>IB 인증 학교</h2>
+        <div class="stat-stack" style="margin-bottom: 360px;">
+          <div class="stat s2-stat-1"><div class="stat-num"><span id="s2-counter">0</span>+</div><div class="stat-label">IB 인증 학교</div></div>
+          <div class="stat s2-stat-2"><div class="stat-num" style="font-size:48px;">학비</div><div class="stat-label">3가지 유형 격차</div></div>
+          <div class="stat s2-stat-3"><div class="stat-num" style="font-size:48px;">적합도</div><div class="stat-label">학교마다 천차만별</div></div>
+        </div>
+      </div>
+
+      <!-- S3 (DARK) -->
+      <div id="s3" class="scene center bg-dark dark clip" data-start="14.5" data-duration="13.5" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s3-eyebrow eyebrow">10 YEARS · INSIGHT</div>
+        <span class="s3-rule gold-rule"></span>
+        <h1 class="s3-h1-1 white" style="font-size:72px;">좋은 학교보다<br/>중요한 건,</h1>
+        <h1 class="s3-h1-2 gold" style="font-size:80px; margin-top:32px;">우리 아이에게<br/>맞는 학교</h1>
+        <p class="s3-cap" style="margin-top:48px; font-size:30px; color:rgba(255,255,255,0.7); line-height:1.5;">표면적인 학비와 평균 점수만으로<br/>결정해선 안 됩니다.</p>
+      </div>
+
+      <!-- S4 -->
+      <div id="s4" class="scene center bg-gradient clip" data-start="28" data-duration="25.1" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s4-eyebrow eyebrow">4 ESSENTIAL CHECKS</div>
+        <span class="s4-rule gold-rule"></span>
+        <h2 class="s4-h2">반드시 확인해야 할<br/>네 가지</h2>
+        <div class="checks-vert" style="margin-bottom: 360px;">
+          <div class="check check1"><div class="check-num">01</div><h3>IBO 정식 인증</h3><p>PYP · MYP · DP 인증 여부 / ibo.org</p></div>
+          <div class="check check2"><div class="check-num">02</div><h3>HL 과목 개설</h3><p>자녀 관심 분야가 HL로 열려 있는지</p></div>
+          <div class="check check3"><div class="check-num">03</div><h3>IB Examiner 경력</h3><p>채점 경험 + 평균 재직 3년 이상</p></div>
+          <div class="check check4"><div class="check-num">04</div><h3>최근 3년 DP 평균</h3><p>점수 + <span class="gold">7점 취득률</span></p></div>
+        </div>
+      </div>
+
+      <!-- S5 -->
+      <div id="s5" class="scene center bg-gradient clip" data-start="53.1" data-duration="14.1" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s5-eyebrow eyebrow">SCHOOL TYPE × CHILD FIT</div>
+        <span class="s5-rule gold-rule"></span>
+        <h2 class="s5-h2">학교 유형,<br/>그리고 우리 아이</h2>
+
+        <div class="s5-block" style="margin-top: 32px;">
+          <h3>학교 유형 3가지</h3>
+          <div class="chip-list">
+            <span class="chip s5-chip1">국제학교 (3,000~4,500만원)</span>
+            <span class="chip s5-chip2">외국인학교 (자격 요건)</span>
+            <span class="chip s5-chip3">IB 인증 대안학교</span>
+          </div>
+        </div>
+
+        <div class="s5-block" style="margin-top: 48px; margin-bottom: 360px;">
+          <h3>아이 성향별 매칭</h3>
+          <div class="match-row s5-match1"><span>자기 주도형</span> <span class="arrow">→</span> <span class="gold">대규모 국제학교</span></div>
+          <div class="match-row s5-match2"><span>섬세 관리</span> <span class="arrow">→</span> <span class="gold">소규모 대안학교</span></div>
+        </div>
+      </div>
+
+      <!-- S6 -->
+      <div id="s6" class="scene center bg-gradient clip" data-start="67.2" data-duration="6.5" data-track-index="1">
+        <div class="image-wash" style="background:radial-gradient(ellipse at center, rgba(201,168,118,0.25), transparent 70%);"></div>
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s6-eyebrow eyebrow">NEXT STEP</div>
+        <span class="s6-rule gold-rule" style="width: 144px;"></span>
+        <h2 class="s6-h2">한국 · 중국 · 동남아<br/>추천 IB 학교 리스트</h2>
+        <div class="s6-pill cta-pill">아이비솔루션 블로그<br/>에서 보기 →</div>
+        <p class="s6-cap" style="margin-top:32px; font-size:24px; color:rgba(107,91,79,0.7);">압구정 IB SOLUTION · ibsolution_edu</p>
+      </div>
+
+      <div id="subtitle-pill" class="clip" data-start="0" data-duration="73.7" data-track-index="9"></div>
+    </div>
+
+    <script>
+      const SUBS = [
+        [0.0,    4.2,  'IB가 좋다는 건 알겠는데,\n어느 학교를 보내야 할까요?'],
+        [4.2,    7.6,  '한국에는 30여 개의\nIB 인증 학교가 있습니다.'],
+        [7.6,   14.5,  '교육 철학, 시설, 그리고\n우리 아이와의 적합도는\n학교마다 천차만별입니다.'],
+        [14.5,  18.7,  '10년간 수백 명의 IB 학생을\n지도하며 깨달은 한 가지.'],
+        [18.7,  23.2,  '좋은 학교보다 중요한 건,\n우리 아이에게 맞는 학교.'],
+        [23.2,  28.0,  '표면적인 학비·평균 점수만으로\n결정해선 안 됩니다.'],
+        [28.0,  31.1,  '반드시 확인해야 할 네 가지.'],
+        [31.1,  38.2,  '첫째, IBO 공식 사이트에서\nPYP · MYP · DP 정식 인증.'],
+        [38.2,  42.7,  '둘째, 자녀 관심 과목이\nHL로 개설되어 있는지.'],
+        [42.7,  47.7,  '셋째, IB Examiner 경력과\n평균 재직 기간.'],
+        [47.7,  53.1,  '넷째, 최근 3년\nDP 평균 + 7점 취득률.'],
+        [53.1,  57.0,  '국제학교, 외국인학교,\nIB 인증 대안학교.'],
+        [57.0,  60.1,  '학비·자격이 모두 다릅니다.'],
+        [60.1,  67.2,  '자기 주도형은 대규모 국제학교,\n섬세한 관리는 소규모 대안학교.'],
+        [67.2,  73.7,  '한국·중국·동남아 추천 학교는\n아이비솔루션 블로그에서.'],
+      ];
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const pill = document.getElementById('subtitle-pill');
+      tl.set(pill, { opacity: 0, text: '' }, 0);
+      SUBS.forEach((cue, i) => {
+        const [start, end, txt] = cue;
+        tl.call(() => { pill.textContent = txt; }, null, start);
+        tl.to(pill, { opacity: 1, duration: 0.12 }, start);
+        if (i === SUBS.length - 1) {
+          tl.to(pill, { opacity: 0, duration: 0.4 }, end - 0.4);
+        }
+      });
+
+      // S1
+      tl.from('#s1 .s1-eyebrow', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 0.2);
+      tl.from('#s1 .s1-rule',    { scaleX: 0, duration: 0.6, ease: 'power3.out' }, 0.5);
+      tl.from('#s1 .s1-h1',      { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 0.8);
+
+      // S2
+      tl.from('#s2 .s2-eyebrow',  { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 4.6);
+      tl.from('#s2 .s2-rule',     { scaleX: 0, duration: 0.6, ease: 'power3.out' }, 4.9);
+      tl.from('#s2 .s2-h2',       { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 5.1);
+      tl.from('#s2 .s2-stat-1',   { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 6.0);
+      tl.from('#s2 .s2-stat-2',   { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 6.15);
+      tl.from('#s2 .s2-stat-3',   { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 6.3);
+      const counterObj = { val: 0 };
+      tl.to(counterObj, {
+        val: 30, duration: 1.2, ease: 'power2.out',
+        onUpdate: () => { document.getElementById('s2-counter').textContent = Math.round(counterObj.val); }
+      }, 8.0);
+
+      // S3
+      tl.from('#s3 .s3-eyebrow', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 15.0);
+      tl.from('#s3 .s3-rule',    { scaleX: 0, duration: 0.6, ease: 'power3.out' }, 15.3);
+      tl.from('#s3 .s3-h1-1',    { opacity: 0, y: 20, duration: 0.7, ease: 'power3.out' }, 15.7);
+      tl.from('#s3 .s3-h1-2',    { opacity: 0, y: 30, scale: 0.96, duration: 0.8, ease: 'power3.out' }, 19.5);
+      tl.from('#s3 .s3-cap',     { opacity: 0, y: 16, duration: 0.6, ease: 'power3.out' }, 23.2);
+
+      // S4
+      tl.from('#s4 .s4-eyebrow', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 28.4);
+      tl.from('#s4 .s4-rule',    { scaleX: 0, duration: 0.6, ease: 'power3.out' }, 28.7);
+      tl.from('#s4 .s4-h2',      { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 29.1);
+      tl.from('#s4 .check1', { opacity: 0, y: 24, duration: 0.6, ease: 'power3.out' }, 31.1);
+      tl.from('#s4 .check2', { opacity: 0, y: 24, duration: 0.6, ease: 'power3.out' }, 38.2);
+      tl.from('#s4 .check3', { opacity: 0, y: 24, duration: 0.6, ease: 'power3.out' }, 42.7);
+      tl.from('#s4 .check4', { opacity: 0, y: 24, duration: 0.6, ease: 'power3.out' }, 47.7);
+
+      // S5
+      tl.from('#s5 .s5-eyebrow', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 53.5);
+      tl.from('#s5 .s5-rule',    { scaleX: 0, duration: 0.6, ease: 'power3.out' }, 53.8);
+      tl.from('#s5 .s5-h2',      { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 54.1);
+      tl.from('#s5 .s5-chip1',   { opacity: 0, y: 16, duration: 0.5, ease: 'power3.out' }, 55.0);
+      tl.from('#s5 .s5-chip2',   { opacity: 0, y: 16, duration: 0.5, ease: 'power3.out' }, 55.15);
+      tl.from('#s5 .s5-chip3',   { opacity: 0, y: 16, duration: 0.5, ease: 'power3.out' }, 55.3);
+      tl.from('#s5 .s5-match1',  { opacity: 0, x: -16, duration: 0.6, ease: 'power3.out' }, 60.0);
+      tl.from('#s5 .s5-match2',  { opacity: 0, x: -16, duration: 0.6, ease: 'power3.out' }, 63.2);
+
+      // S6
+      tl.from('#s6 .s6-eyebrow', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 67.6);
+      tl.from('#s6 .s6-rule',    { scaleX: 0, duration: 0.6, ease: 'power3.out' }, 67.9);
+      tl.from('#s6 .s6-h2',      { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 68.3);
+      tl.from('#s6 .s6-pill',    { opacity: 0, y: 24, scale: 0.95, duration: 0.7, ease: 'back.out(1.4)' }, 69.5);
+      tl.from('#s6 .s6-cap',     { opacity: 0, y: 12, duration: 0.5, ease: 'power3.out' }, 70.5);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

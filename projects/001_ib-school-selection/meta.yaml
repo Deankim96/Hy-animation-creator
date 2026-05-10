@@ -1,0 +1,12 @@
+id: 001_ib-school-selection
+title: "어느 IB 학교를 보내야 할까"
+slug: ib-school-selection
+status: storyboarded   # scripting | recorded | transcribed | storyboarded | animating | done
+created: 2026-04-28
+duration_actual: "73.7s"
+duration_target: "60-120s"
+formats:
+  - horizontal: 1920x1080@30
+  - vertical:   1080x1920@30
+hyperframe_url: ""
+notes: ""

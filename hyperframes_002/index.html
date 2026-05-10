@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --cream: #FDF8F3;
+        --warm-gray: #F5F2ED;
+        --beige-light: #E8DCC6;
+        --beige: #8A7968;
+        --beige-dark: #6B5B4F;
+        --gold: #C9A876;
+        --dark: #0F0A06;
+        --red: #C85050;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--cream);
+        font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+        color: var(--beige-dark);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root { position: relative; width: 1920px; height: 1080px; }
+      /* SUBTITLE_ZONE algorithm: reserve bottom space for subtitle pill so content never overlaps */
+      :root { --subtitle-zone: 220px; }
+      .scene { position: absolute; inset: 0; padding: 80px 80px var(--subtitle-zone) 80px; display: flex; flex-direction: column; }
+      .scene.center { justify-content: center; align-items: center; text-align: center; }
+      .bg-gradient { background: linear-gradient(135deg, #FDF8F3 0%, #F5F2ED 50%, #E8DCC6 100%); }
+      .bg-dark { background: var(--dark); color: #fff; }
+      .logo { position: absolute; top: 60px; right: 80px; width: 64px; height: 64px; opacity: 0.6; }
+      .scene.dark .logo { filter: brightness(0) invert(1); opacity: 0.5; }
+      .eyebrow { font-size: 24px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(107,91,79,0.7); }
+      .scene.dark .eyebrow { color: var(--gold); }
+      .gold-rule { display: block; width: 64px; height: 4px; background: var(--gold); border-radius: 9999px; margin: 16px 0 24px; transform-origin: left; }
+      .scene.center .gold-rule { margin-left: auto; margin-right: auto; }
+      h1 { font-size: 96px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; }
+      h2 { font-size: 64px; font-weight: 500; letter-spacing: -0.005em; line-height: 1.2; }
+      h3 { font-size: 40px; font-weight: 500; line-height: 1.3; }
+      .gold { color: var(--gold); }
+      .red { color: var(--red); }
+
+      /* S1 fake number with strike */
+      .fake-num-wrap { position: relative; display: inline-block; }
+      .fake-num { font-size: 140px; font-weight: 500; color: var(--beige-dark); letter-spacing: -0.02em; }
+      .strike { position: absolute; left: -20px; right: -20px; top: 50%; height: 6px; background: var(--red); transform-origin: left; transform: scaleX(0); border-radius: 9999px; }
+
+      /* S2 case cards */
+      .case-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; width: 1640px; margin-top: 60px; }
+      .case-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(6px); border: 1px solid rgba(232,220,198,0.6); border-radius: 16px; padding: 40px 32px; text-align: center; box-shadow: 0 10px 30px -8px rgba(107,91,79,0.12); }
+      .case-label { font-size: 22px; color: rgba(107,91,79,0.7); font-weight: 500; }
+      .case-num { font-size: 64px; font-weight: 500; color: var(--gold); margin-top: 16px; line-height: 1; letter-spacing: -0.02em; }
+      .case-num.red { color: var(--red); }
+      .case-sub { font-size: 22px; color: rgba(107,91,79,0.6); margin-top: 12px; }
+      .case-bar-wrap { margin-top: 24px; height: 10px; background: rgba(232,220,198,0.4); border-radius: 9999px; overflow: hidden; }
+      .case-bar { height: 100%; background: var(--gold); border-radius: 9999px; transform-origin: left; transform: scaleX(0); }
+      .case-card.premium .case-bar { background: var(--red); }
+
+      /* S3 5 categories */
+      .cat-list { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; width: 1100px; }
+      .cat-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 20px 32px; }
+      .cat-row .num { font-size: 22px; color: var(--gold); width: 52px; letter-spacing: 0.05em; }
+      .cat-row .label { flex: 1; font-size: 28px; font-weight: 500; text-align: left; }
+      .cat-row .range { font-size: 22px; color: rgba(255,255,255,0.6); }
+      .cat-row .range.highlight { color: var(--gold); font-weight: 500; }
+      .x5-callout { margin-top: 28px; display: inline-flex; align-items: center; gap: 16px; background: rgba(201,168,118,0.18); border: 1.5px solid var(--gold); padding: 14px 32px; border-radius: 9999px; }
+      .x5-callout .big { font-size: 44px; font-weight: 500; color: var(--gold); letter-spacing: -0.01em; }
+      .x5-callout .desc { font-size: 24px; color: #fff; }
+
+      /* S4 comparison */
+      .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; width: 1500px; margin-top: 36px; }
+      .compare-cell { padding: 48px 40px; border-radius: 20px; text-align: center; }
+      .compare-cell.bad { background: rgba(200,80,80,0.08); border: 2px solid rgba(200,80,80,0.35); }
+      .compare-cell.good { background: rgba(201,168,118,0.10); border: 2px solid var(--gold); }
+      .compare-cost { font-size: 56px; font-weight: 500; letter-spacing: -0.01em; }
+      .compare-cell.bad .compare-cost { color: var(--red); }
+      .compare-cell.good .compare-cost { color: var(--gold); }
+      .compare-arrow { font-size: 32px; color: rgba(107,91,79,0.5); margin: 12px 0; }
+      .compare-result { font-size: 40px; font-weight: 500; }
+      .compare-result.bad { color: var(--red); text-decoration: line-through; }
+      .compare-result.good { color: var(--beige-dark); }
+      .compare-mark { display: inline-block; width: 48px; height: 48px; border-radius: 9999px; line-height: 44px; font-size: 28px; font-weight: 500; margin-top: 16px; }
+      .compare-mark.bad { background: var(--red); color: #fff; }
+      .compare-mark.good { background: var(--gold); color: #fff; }
+
+      /* S5 strategy stack */
+      .strategy-stack { display: flex; flex-direction: column; gap: 18px; width: 1300px; margin-top: 28px; }
+      .strategy { display: flex; align-items: center; gap: 24px; background: #fff; border: 1px solid rgba(232,220,198,0.5); border-radius: 16px; padding: 22px 32px; box-shadow: 0 4px 12px -2px rgba(107,91,79,0.08); text-align: left; }
+      .strategy .num { font-size: 30px; font-weight: 500; color: var(--gold); width: 56px; }
+      .strategy .text { font-size: 28px; font-weight: 500; line-height: 1.3; }
+      .result-row { display: flex; justify-content: center; gap: 80px; margin-top: 30px; }
+      .result-cell { font-size: 32px; font-weight: 500; }
+      .result-cell .big { font-size: 52px; color: var(--gold); margin-left: 12px; }
+      .result-cell .arrow { color: var(--gold); margin-left: 8px; }
+
+      /* S6 pill */
+      .cta-pill { display: inline-block; background: var(--gold); color: #fff; padding: 28px 56px; border-radius: 9999px; font-size: 32px; font-weight: 500; margin-top: 32px; box-shadow: 0 10px 30px -10px rgba(201,168,118,0.5); }
+
+      /* subtitle pill */
+      #subtitle-pill { position: absolute; left: 50%; bottom: 80px; transform: translateX(-50%); background: rgba(15,10,6,0.85); border: 1.5px solid var(--gold); border-radius: 9999px; padding: 16px 36px; max-width: 1600px; text-align: center; color: #fff; font-size: 36px; font-weight: 500; line-height: 1.3; white-space: pre-line; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="71.16" data-width="1920" data-height="1080">
+      <audio id="voice-audio" class="clip" src="./assets/voice.m4a" data-start="0" data-duration="71.16" data-track-index="0" data-volume="1"></audio>
+
+      <!-- S1 — Hook 0–7.16 -->
+      <div id="s1" class="scene center bg-gradient clip" data-start="0" data-duration="7.16" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s1-eyebrow eyebrow">IB · REAL COST</div>
+        <span class="s1-rule gold-rule"></span>
+        <h2 class="s1-question">"연 3,000만 원이면 된다던데요?"</h2>
+        <div class="fake-num-wrap" style="margin-top: 36px;">
+          <span class="fake-num s1-fake">₩30,000,000</span>
+          <span class="strike s1-strike"></span>
+        </div>
+        <p class="s1-tag" style="font-size: 28px; color: rgba(107,91,79,0.7); margin-top: 32px;">10년간 IB 학생을 지도하며 본 진짜 숫자를 공개합니다.</p>
+      </div>
+
+      <!-- S2 — Cases 7.16–20.60 -->
+      <div id="s2" class="scene center bg-gradient clip" data-start="7.16" data-duration="13.44" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s2-eyebrow eyebrow">2-YEAR TOTAL · 3 CASES</div>
+        <span class="s2-rule gold-rule"></span>
+        <h2 class="s2-h2">2년 총비용, 케이스별 비교</h2>
+        <div class="case-row">
+          <div class="case-card s2-c1">
+            <div class="case-label">서울권 통학</div>
+            <div class="case-num">₩<span id="s2-n1">0</span></div>
+            <div class="case-sub">약 1억</div>
+            <div class="case-bar-wrap"><div class="case-bar"></div></div>
+          </div>
+          <div class="case-card s2-c2">
+            <div class="case-label">제주 기숙형</div>
+            <div class="case-num">₩<span id="s2-n2">0</span></div>
+            <div class="case-sub">약 1억 1,500만</div>
+            <div class="case-bar-wrap"><div class="case-bar"></div></div>
+          </div>
+          <div class="case-card s2-c3 premium">
+            <div class="case-label">채드윅 풀케어</div>
+            <div class="case-num red">₩<span id="s2-n3">0</span></div>
+            <div class="case-sub">약 2억 2,000만</div>
+            <div class="case-bar-wrap"><div class="case-bar"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S3 — 5 Categories (DARK) 20.60–35.80 -->
+      <div id="s3" class="scene center bg-dark dark clip" data-start="20.60" data-duration="15.20" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s3-eyebrow eyebrow">5 COST CATEGORIES</div>
+        <span class="s3-rule gold-rule"></span>
+        <h2 class="s3-h2">비용은 이 다섯 곳에서 갈립니다</h2>
+        <div class="cat-list">
+          <div class="cat-row s3-r1"><div class="num">01</div><div class="label">학비</div><div class="range">2,500–4,500만 / 년</div></div>
+          <div class="cat-row s3-r2"><div class="num">02</div><div class="label">시험 · 교재</div><div class="range">2년 250–500만</div></div>
+          <div class="cat-row s3-r3"><div class="num">03</div><div class="label">학원 · 과외</div><div class="range highlight">개인 vs 그룹 · 5배 차이</div></div>
+          <div class="cat-row s3-r4"><div class="num">04</div><div class="label">입시 컨설팅</div><div class="range">200–5,000만</div></div>
+          <div class="cat-row s3-r5"><div class="num">05</div><div class="label">숨은 비용 (교복 · CAS · SAT)</div><div class="range">연 200–800만</div></div>
+        </div>
+        <div class="x5-callout s3-callout"><span class="big">5×</span><span class="desc">개인 vs 그룹 학원비 격차</span></div>
+      </div>
+
+      <!-- S4 — Insight 35.80–44.60 -->
+      <div id="s4" class="scene center bg-gradient clip" data-start="35.80" data-duration="8.80" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s4-eyebrow eyebrow">SPENDING ≠ SCORE</div>
+        <span class="s4-rule gold-rule"></span>
+        <h2 class="s4-h2">돈을 더 쓴다고 점수가 보장되지 않습니다</h2>
+        <div class="compare-row">
+          <div class="compare-cell bad s4-bad">
+            <div class="compare-cost">연 ₩2억</div>
+            <div class="compare-arrow">↓</div>
+            <div class="compare-result bad">45점 보장</div>
+            <div class="compare-mark bad">✕</div>
+          </div>
+          <div class="compare-cell good s4-good">
+            <div class="compare-cost">연 ₩1억</div>
+            <div class="compare-arrow">↓</div>
+            <div class="compare-result good">40점 이상 가능</div>
+            <div class="compare-mark good">✓</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S5 — 3 Strategies 44.60–61.88 -->
+      <div id="s5" class="scene center bg-gradient clip" data-start="44.60" data-duration="17.28" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s5-eyebrow eyebrow">3 SMART STRATEGIES</div>
+        <span class="s5-rule gold-rule"></span>
+        <h2 class="s5-h2">절감 핵심 세 가지</h2>
+        <div class="strategy-stack">
+          <div class="strategy s5-s1"><div class="num">01</div><div class="text">약점 과목 <span class="gold">2~3개에만 집중</span> — 전과목 과외 X</div></div>
+          <div class="strategy s5-s2"><div class="num">02</div><div class="text"><span class="gold">IA · EE는 전문가 첨삭 필수</span>, 일반 과목은 그룹</div></div>
+          <div class="strategy s5-s3"><div class="num">03</div><div class="text">학교 선생님 + 그룹 수업 <span class="gold">적극 활용</span></div></div>
+        </div>
+        <div class="result-row s5-result">
+          <div class="result-cell">비용 <span class="arrow">↓</span> <span class="big">절반</span></div>
+          <div class="result-cell">결과 <span class="arrow">↑</span> <span class="big">2배</span></div>
+        </div>
+      </div>
+
+      <!-- S6 — CTA 61.88–71.16 -->
+      <div id="s6" class="scene center bg-gradient clip" data-start="61.88" data-duration="9.28" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s6-eyebrow eyebrow">NEXT STEP</div>
+        <span class="s6-rule gold-rule" style="width: 128px;"></span>
+        <h2 class="s6-h2">IB는 얼마냐가 아니라,<br/><span class="gold">어떻게</span>의 문제입니다.</h2>
+        <p class="s6-cap" style="margin-top: 24px; font-size: 28px; color: rgba(107,91,79,0.75);">학교별 학비표 · 케이스 시뮬레이션 전체</p>
+        <div class="s6-pill cta-pill">아이비솔루션 블로그에서 보기 →</div>
+      </div>
+
+      <div id="subtitle-pill" class="clip" data-start="0" data-duration="71.16" data-track-index="9"></div>
+    </div>
+
+    <script>
+      const SUBS = [
+        [0.0,    2.56,  '"연 3,000만 원이면 된다던데요?"'],
+        [2.56,   7.16,  '10년간 IB 학생을 지도하면서 본\n진짜 숫자를 공개합니다.'],
+        [7.16,   9.48,  '서울 통학권은 약 1억.'],
+        [9.48,  12.40,  '제주 기숙형은 약 1억 1,500만 원.'],
+        [12.40, 16.32,  '채드윅 프리미엄 풀케어는 약 2억 2천만 원.'],
+        [16.32, 20.60,  '같은 IB인데, 케이스마다 2배 이상 차이가 납니다.'],
+        [20.60, 23.12,  '비용은 이 다섯 곳에서 갈립니다.'],
+        [23.12, 29.76,  '학비, 시험과 교재, 학원과 과외,\n입시 컨설팅, 그리고 숨은 비용까지.'],
+        [29.76, 35.80,  '특히 학원비는 개인과 그룹 수업의 차이가\n무려 5배까지 벌어집니다.'],
+        [35.80, 39.40,  '연 2억을 써도 45점은 보장되지 않습니다.'],
+        [39.40, 44.60,  '반대로 연 1억을 전략적으로 투자하면\n40점 이상 충분히 가능합니다.'],
+        [44.60, 48.08,  '첫째, 약점 과목 2~3개만 집중하세요.'],
+        [48.08, 52.64,  '둘째, IA와 EE는 전문가 첨삭이 필수입니다.'],
+        [52.64, 57.64,  '셋째, 학교 선생님과 학원 그룹 수업을\n적극적으로 활용하세요.'],
+        [57.64, 61.88,  '이것만 지켜도 비용은 절반,\n결과는 2배가 됩니다.'],
+        [61.88, 65.76,  'IB는 얼마냐가 아니라,\n어떻게의 문제입니다.'],
+        [65.76, 71.16,  '학교별 학비표와 케이스 시뮬레이션은\n아이비솔루션 블로그에서 확인하세요.'],
+      ];
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // ----- subtitles -----
+      const pill = document.getElementById('subtitle-pill');
+      tl.set(pill, { opacity: 0, text: '' }, 0);
+      SUBS.forEach((cue, i) => {
+        const [start, end, txt] = cue;
+        tl.call(() => { pill.textContent = txt; }, null, start);
+        tl.to(pill, { opacity: 1, duration: 0.12 }, start);
+        if (i === SUBS.length - 1) {
+          tl.to(pill, { opacity: 0, duration: 0.4 }, end - 0.4);
+        }
+      });
+
+      // ----- S1 -----
+      tl.from('#s1 .s1-eyebrow', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 0.2);
+      tl.from('#s1 .s1-rule',    { scaleX: 0, duration: 0.6, ease: 'power3.out' }, 0.5);
+      tl.from('#s1 .s1-question',{ opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 0.8);
+      tl.from('#s1 .s1-fake',    { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 2.0);
+      tl.to  ('#s1 .s1-strike',  { scaleX: 1, duration: 0.5, ease: 'power2.inOut' }, 2.6);
+      tl.from('#s1 .s1-tag',     { opacity: 0, y: 16, duration: 0.6, ease: 'power3.out' }, 3.4);
+
+      // ----- S2 -----
+      tl.from('#s2 .s2-eyebrow', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 7.4);
+      tl.from('#s2 .s2-rule',    { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 7.6);
+      tl.from('#s2 .s2-h2',      { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 7.8);
+      tl.from('#s2 .s2-c1',      { opacity: 0, y: 24, duration: 0.5, ease: 'power3.out' }, 8.4);
+      tl.from('#s2 .s2-c2',      { opacity: 0, y: 24, duration: 0.5, ease: 'power3.out' }, 10.5);
+      tl.from('#s2 .s2-c3',      { opacity: 0, y: 24, duration: 0.5, ease: 'power3.out' }, 13.0);
+      const c1 = { v: 0 }; tl.to(c1, { v: 100000000, duration: 1.2, ease: 'power2.out',
+        onUpdate: () => document.getElementById('s2-n1').textContent = Math.round(c1.v).toLocaleString() }, 8.6);
+      const c2 = { v: 0 }; tl.to(c2, { v: 115000000, duration: 1.2, ease: 'power2.out',
+        onUpdate: () => document.getElementById('s2-n2').textContent = Math.round(c2.v).toLocaleString() }, 10.7);
+      const c3 = { v: 0 }; tl.to(c3, { v: 220000000, duration: 1.5, ease: 'power2.out',
+        onUpdate: () => document.getElementById('s2-n3').textContent = Math.round(c3.v).toLocaleString() }, 13.2);
+      tl.to('#s2 .s2-c1 .case-bar', { scaleX: 0.45, duration: 1.0, ease: 'power3.out' }, 8.7);
+      tl.to('#s2 .s2-c2 .case-bar', { scaleX: 0.52, duration: 1.0, ease: 'power3.out' }, 10.8);
+      tl.to('#s2 .s2-c3 .case-bar', { scaleX: 1.00, duration: 1.2, ease: 'power3.out' }, 13.3);
+
+      // ----- S3 -----
+      tl.from('#s3 .s3-eyebrow', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 20.8);
+      tl.from('#s3 .s3-rule',    { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 21.0);
+      tl.from('#s3 .s3-h2',      { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 21.2);
+      tl.from('#s3 .s3-r1',      { opacity: 0, x: -16, duration: 0.45, ease: 'power3.out' }, 23.4);
+      tl.from('#s3 .s3-r2',      { opacity: 0, x: -16, duration: 0.45, ease: 'power3.out' }, 24.5);
+      tl.from('#s3 .s3-r3',      { opacity: 0, x: -16, duration: 0.45, ease: 'power3.out' }, 25.6);
+      tl.from('#s3 .s3-r4',      { opacity: 0, x: -16, duration: 0.45, ease: 'power3.out' }, 26.7);
+      tl.from('#s3 .s3-r5',      { opacity: 0, x: -16, duration: 0.45, ease: 'power3.out' }, 27.8);
+      tl.from('#s3 .s3-callout', { opacity: 0, scale: 0.92, y: 20, duration: 0.7, ease: 'back.out(1.6)' }, 30.2);
+      tl.to  ('#s3 .s3-callout', { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.inOut' }, 32.6);
+
+      // ----- S4 -----
+      tl.from('#s4 .s4-eyebrow', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 36.0);
+      tl.from('#s4 .s4-rule',    { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 36.2);
+      tl.from('#s4 .s4-h2',      { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 36.4);
+      tl.from('#s4 .s4-bad',     { opacity: 0, y: 24, duration: 0.6, ease: 'power3.out' }, 37.0);
+      tl.from('#s4 .s4-good',    { opacity: 0, y: 24, duration: 0.6, ease: 'power3.out' }, 39.6);
+
+      // ----- S5 -----
+      tl.from('#s5 .s5-eyebrow', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 44.8);
+      tl.from('#s5 .s5-rule',    { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 45.0);
+      tl.from('#s5 .s5-h2',      { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 45.2);
+      tl.from('#s5 .s5-s1',      { opacity: 0, x: -16, duration: 0.5, ease: 'power3.out' }, 45.6);
+      tl.from('#s5 .s5-s2',      { opacity: 0, x: -16, duration: 0.5, ease: 'power3.out' }, 49.0);
+      tl.from('#s5 .s5-s3',      { opacity: 0, x: -16, duration: 0.5, ease: 'power3.out' }, 53.6);
+      tl.from('#s5 .s5-result',  { opacity: 0, y: 16, duration: 0.6, ease: 'power3.out' }, 57.8);
+
+      // ----- S6 -----
+      tl.from('#s6 .s6-eyebrow', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 62.2);
+      tl.from('#s6 .s6-rule',    { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 62.4);
+      tl.from('#s6 .s6-h2',      { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 62.7);
+      tl.from('#s6 .s6-cap',     { opacity: 0, y: 12, duration: 0.5, ease: 'power3.out' }, 64.5);
+      tl.from('#s6 .s6-pill',    { opacity: 0, y: 24, scale: 0.95, duration: 0.7, ease: 'back.out(1.4)' }, 65.5);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

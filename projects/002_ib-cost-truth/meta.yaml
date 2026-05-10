@@ -1,0 +1,11 @@
+id: 002_ib-cost-truth
+title: "IB 진짜 비용, 솔직 공개"
+slug: ib-cost-truth
+status: scripting   # scripting | recorded | transcribed | storyboarded | animating | done
+created: 2026-04-29
+duration_target: "60-120s"
+formats:
+  - horizontal: 1920x1080@30
+  - vertical:   1080x1920@30
+hyperframe_url: ""
+notes: ""

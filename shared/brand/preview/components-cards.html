@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:linear-gradient(135deg,#FDF8F3 0%,#F5F2ED 50%,#E8DCC6 100%);color:var(--beige-dark);}
+  .wrap{padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .card{background:rgba(255,255,255,0.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.5);border-radius:16px;padding:22px;box-shadow:0 4px 12px -2px rgba(107,91,79,0.08);}
+  .card-solid{background:#fff;border:1px solid var(--border-light);border-radius:16px;padding:22px;box-shadow:0 4px 12px -2px rgba(107,91,79,0.08);}
+  .stat{font-size:2.25rem;color:#C9A876;font-weight:500;margin:0;}
+  .stat-lbl{font-size:13px;color:rgba(107,91,79,0.7);margin-top:4px;}
+  .card-title{font-size:15px;font-weight:500;margin:0 0 6px;}
+  .card-body{font-size:12.5px;color:rgba(107,91,79,0.7);line-height:1.55;margin:0;}
+  .row{display:flex;align-items:center;gap:12px;}
+  .ico{width:38px;height:38px;border-radius:9999px;background:rgba(232,220,198,0.6);display:grid;place-items:center;color:#8A7968;}
+  .caption{font-size:11px;color:rgba(107,91,79,0.5);margin-top:10px;}
+</style></head><body><div class="wrap">
+  <div class="card-solid">
+    <h3 class="card-title">차별화된 교육 시스템</h3>
+    <p class="card-body">체계적인 단계별 학습과 개인별 맞춤 관리를 통해 최고의 학습 효과를 보장합니다.</p>
+    <div class="caption">solid — base content card</div>
+  </div>
+  <div class="card" style="text-align:center">
+    <p class="stat">100%</p>
+    <div class="stat-lbl">만족도</div>
+    <div class="caption">translucent — stats / floating info</div>
+  </div>
+  <div class="card-solid">
+    <div class="row">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+      <div>
+        <div class="card-title" style="margin:0">IB 과목 선택</div>
+        <div class="card-body" style="margin:0">적성 분석을 통한 과목 추천</div>
+      </div>
+    </div>
+    <div class="caption">dropdown-item card — icon + 2-line</div>
+  </div>
+  <div class="card" style="text-align:center">
+    <p class="stat" style="font-size:1.75rem">1,000+</p>
+    <div class="stat-lbl">수강생 · 성공적인 수료</div>
+    <div class="caption">callout — hero floating card</div>
+  </div>
+</div></body></html>

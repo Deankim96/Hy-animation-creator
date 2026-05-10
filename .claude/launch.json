@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "001 horizontal — hyperframes_workspace",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["hyperframes", "preview", "hyperframes_workspace", "--port", "3001"],
+      "port": 3001
+    },
+    {
+      "name": "001 vertical — hyperframes_vertical",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["hyperframes", "preview", "hyperframes_vertical", "--port", "3002"],
+      "port": 3002
+    },
+    {
+      "name": "002 horizontal — hyperframes_002",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["hyperframes", "preview", "hyperframes_002", "--port", "3003"],
+      "port": 3003
+    },
+    {
+      "name": "002 vertical — hyperframes_002_vertical",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["hyperframes", "preview", "hyperframes_002_vertical", "--port", "3004"],
+      "port": 3004
+    }
+  ]
+}

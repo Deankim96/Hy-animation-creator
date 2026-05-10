@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--cream-white);color:var(--beige-dark);}
+  .wrap{padding:28px;display:flex;flex-direction:column;gap:18px;}
+  .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+  .lbl{font-size:10px;color:var(--fg-soft);width:100px;font-family:ui-monospace,monospace;}
+  button{font-family:var(--font-sans);font-weight:500;font-size:14px;border:none;cursor:pointer;transition:all 200ms;}
+  .btn-primary{background:#8A7968;color:#fff;padding:12px 32px;border-radius:10px;}
+  .btn-primary:hover{background:#6B5B4F;}
+  .btn-outline{background:transparent;border:1px solid #8A7968;color:#8A7968;padding:11px 31px;border-radius:10px;}
+  .btn-outline:hover{background:#8A7968;color:#fff;}
+  .btn-gold{background:transparent;border:1px solid #C9A876;color:#C9A876;padding:11px 31px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;}
+  .btn-gold:hover{background:#C9A876;color:#fff;}
+  .btn-ghost{background:transparent;color:#6B5B4F;padding:8px 14px;border-radius:10px;}
+  .btn-ghost:hover{color:#C9A876;}
+  .btn-sm{padding:8px 18px;font-size:13px;}
+</style></head><body><div class="wrap">
+  <div class="row"><div class="lbl">primary</div><button class="btn-primary">수강 신청하기</button><button class="btn-primary btn-sm">로그인</button></div>
+  <div class="row"><div class="lbl">outline</div><button class="btn-outline">학원 둘러보기</button><button class="btn-outline btn-sm">더보기</button></div>
+  <div class="row"><div class="lbl">outline / gold</div><button class="btn-gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>대시보드</button></div>
+  <div class="row"><div class="lbl">nav / ghost</div><button class="btn-ghost">학원소개</button><button class="btn-ghost">강사진</button><button class="btn-ghost">블로그</button></div>
+</div></body></html>

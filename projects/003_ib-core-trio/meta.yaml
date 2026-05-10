@@ -1,0 +1,11 @@
+id: 003_ib-core-trio
+title: "IB Core 3종 세트 — TOK, EE, CAS"
+slug: ib-core-trio
+status: scripting   # scripting | recorded | transcribed | storyboarded | animating | done
+created: 2026-05-06
+duration_target: "60-120s"
+formats:
+  - horizontal: 1920x1080@30
+  - vertical:   1080x1920@30
+hyperframe_url: ""
+notes: ""

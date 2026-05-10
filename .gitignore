@@ -1,0 +1,30 @@
+# 녹음 원본 / 추출 wav (대용량)
+projects/**/recordings/*.mp4
+projects/**/recordings/*.wav
+projects/**/recordings/*.m4a
+
+# Hyperframe export / 최종 산출물
+projects/**/output/*.mp4
+projects/**/output/*.mov
+projects/**/output/*.png
+
+# Whisper 모델 / 캐시
+*.bin
+.whisper-cache/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# tmp
+*.log
+*.tmp

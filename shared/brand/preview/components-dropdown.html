@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--cream-white);color:var(--beige-dark);}
+  .wrap{padding:22px;display:flex;gap:18px;}
+  .menu{width:320px;background:#fff;border:1px solid var(--beige-light);border-radius:12px;box-shadow:0 10px 30px -8px rgba(107,91,79,0.15);padding:8px 0;}
+  .notice{padding:10px 16px;font-size:11px;color:#C9A876;background:rgba(201,168,118,0.1);border-bottom:1px solid var(--border-light);}
+  .item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;cursor:pointer;}
+  .item:hover{background:rgba(232,220,198,0.3);}
+  .ico{color:#8A7968;flex-shrink:0;margin-top:2px;}
+  .t{font-size:14px;font-weight:500;}
+  .d{font-size:12px;color:rgba(107,91,79,0.7);}
+  .header{flex:1;background:rgba(253,248,243,0.95);backdrop-filter:blur(6px);border:1px solid rgba(232,220,198,0.3);border-radius:12px;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo img{width:40px;height:40px;}
+  .brand{font-size:18px;font-weight:700;color:#6B5B4F;}
+  .eyebrow-sm{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(107,91,79,0.7);}
+  .nav{display:flex;gap:20px;font-size:14px;}
+  .nav a{color:#6B5B4F;text-decoration:none;cursor:pointer;}
+  .nav a:hover{color:#C9A876;}
+  .nav a.active{color:#C9A876;position:relative;}
+  .nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:#C9A876;border-radius:9999px;}
+</style></head><body><div class="wrap">
+  <div class="menu">
+    <div class="notice">메뉴가 고정되었습니다. 다시 클릭하면 해제됩니다.</div>
+    <div class="item"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><div><div class="t">IB 과목 선택</div><div class="d">적성 분석을 통한 과목 추천</div></div></div>
+    <div class="item"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg><div><div class="t">IB 점수 관리</div><div class="d">내신 점수 예측 및 목표 설정</div></div></div>
+    <div class="item"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg><div><div class="t">IA/EE 관리</div><div class="d">프로젝트 진행률 및 일정 관리</div></div></div>
+  </div>
+</div></body></html>

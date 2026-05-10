@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  
+  <g stroke="#1a1a1a">
+    
+    <path d="M 20 40 L 20 108 Q 60 96 100 108 Q 140 96 180 108 L 180 40 Q 140 28 100 40 Q 60 28 20 40 Z" fill="none" stroke-width="5"></path>
+    
+    <line x1="100" y1="40" x2="100" y2="108" stroke-width="4"></line>
+    
+    <path d="M 20 108 Q 60 100 100 108" stroke-width="3"></path>
+    <path d="M 100 108 Q 140 100 180 108" stroke-width="3"></path>
+    <path d="M 24 116 Q 60 108 100 116 Q 140 108 176 116" stroke-width="3"></path>
+    <path d="M 30 124 Q 62 118 100 124 Q 138 118 170 124" stroke-width="3"></path>
+    
+    <text x="60" y="80" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#1a1a1a" stroke="none" text-anchor="middle">I</text>
+    <text x="140" y="80" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#1a1a1a" stroke="none" text-anchor="middle">B</text>
+  </g>
+  
+  <text x="100" y="160" font-family="&#39;Helvetica Neue&#39;, Arial, sans-serif" font-size="26" font-weight="500" letter-spacing="3" fill="#1a1a1a" stroke="none" text-anchor="middle">SOLUTION</text>
+</svg>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --cream: #FDF8F3;
+        --warm-gray: #F5F2ED;
+        --beige-light: #E8DCC6;
+        --beige: #8A7968;
+        --beige-dark: #6B5B4F;
+        --gold: #C9A876;
+        --dark: #0F0A06;
+        --red: #C85050;
+        --subtitle-zone: 380px;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--cream);
+        font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+        color: var(--beige-dark);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; }
+      .scene { position: absolute; inset: 0; padding: 60px 60px var(--subtitle-zone) 60px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+      .bg-gradient { background: linear-gradient(160deg, #FDF8F3 0%, #F5F2ED 50%, #E8DCC6 100%); }
+      .bg-dark { background: var(--dark); color: #fff; }
+      .logo { position: absolute; top: 60px; right: 60px; width: 56px; height: 56px; opacity: 0.6; }
+      .scene.dark .logo { filter: brightness(0) invert(1); opacity: 0.5; }
+      .eyebrow { font-size: 22px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(107,91,79,0.7); }
+      .scene.dark .eyebrow { color: var(--gold); }
+      .gold-rule { display: block; width: 56px; height: 4px; background: var(--gold); border-radius: 9999px; margin: 14px auto 22px; transform-origin: left; }
+      h1 { font-size: 72px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; }
+      h2 { font-size: 56px; font-weight: 500; letter-spacing: -0.005em; line-height: 1.2; }
+      h3 { font-size: 36px; font-weight: 500; line-height: 1.3; }
+      .gold { color: var(--gold); }
+      .red { color: var(--red); }
+
+      /* S1 — Shock */
+      .shock-num { font-size: 240px; font-weight: 500; color: var(--gold); letter-spacing: -0.04em; line-height: 1; position: relative; display: inline-block; }
+      .shock-x { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) scale(0); font-size: 320px; color: var(--red); font-weight: 500; line-height: 1; }
+      .shock-stamp { display: inline-block; margin-top: 24px; padding: 12px 32px; border: 4px solid var(--red); color: var(--red); font-size: 32px; font-weight: 500; letter-spacing: 0.05em; transform: rotate(-6deg); border-radius: 8px; }
+
+      /* S2 — Decompose */
+      .decompose-stack { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
+      .dnum { font-size: 140px; font-weight: 500; color: var(--gold); letter-spacing: -0.03em; line-height: 1; }
+      .dnum.small { font-size: 96px; }
+      .dop { font-size: 56px; font-weight: 400; color: rgba(107,91,79,0.6); }
+      .dlabel { font-size: 18px; color: rgba(107,91,79,0.7); letter-spacing: 0.04em; }
+      .gate-card { background: #fff; border: 2px solid var(--gold); border-radius: 18px; padding: 22px 28px; margin-top: 24px; display: inline-flex; gap: 20px; align-items: center; box-shadow: 0 10px 30px -10px rgba(201,168,118,0.4); }
+      .gate-card .ico { font-size: 40px; color: var(--gold); }
+      .gate-card .lbl { font-size: 24px; font-weight: 500; }
+      .gate-card .stat { font-size: 20px; color: rgba(107,91,79,0.7); }
+      .gate-card .stat .pf { color: var(--gold); font-weight: 500; }
+
+      /* S3 — TOK */
+      /* Floating questions — kept OUTSIDE central Headline Zone (vertical: x:80-1000, y:600-1200) */
+      .floating-qs { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+      .fq { position: absolute; font-size: 22px; color: rgba(255,255,255,0.32); font-style: italic; max-width: 380px; }
+      .fq.q1 { top: 100px; left: 60px; }
+      .fq.q2 { top: 100px; right: 60px; text-align: right; }
+      .fq.q3 { top: 220px; left: 60px; }
+      .fq.q4 { top: 220px; right: 60px; text-align: right; }
+      .tok-cards { display: flex; flex-direction: column; gap: 24px; width: 880px; margin-top: 24px; z-index: 2; position: relative; }
+      .tok-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 24px 32px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+      .tok-card .label { font-size: 20px; color: var(--gold); letter-spacing: 0.06em; }
+      .tok-card .num { font-size: 64px; font-weight: 500; color: #fff; line-height: 1; letter-spacing: -0.02em; }
+      .tok-card .unit { font-size: 22px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+      .tok-card .frac { font-size: 64px; color: var(--gold); font-weight: 500; line-height: 1; }
+      .tok-foot { font-size: 22px; color: rgba(255,255,255,0.7); margin-top: 24px; max-width: 900px; }
+
+      /* S4 — EE */
+      .ee-num { font-size: 200px; font-weight: 500; color: var(--gold); letter-spacing: -0.03em; line-height: 1; }
+      .ee-unit { font-size: 24px; color: rgba(107,91,79,0.7); letter-spacing: 0.06em; margin-top: 18px; }
+      .timeline-wrap { width: 920px; margin-top: 36px; }
+      .timeline-bar { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 8px; height: 60px; }
+      .tl-seg { background: rgba(232,220,198,0.7); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--beige-dark); font-weight: 500; padding: 0 8px; text-align: center; line-height: 1.2; }
+      .tl-seg.summer { background: var(--gold); color: #fff; }
+      .tl-labels { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 8px; margin-top: 12px; font-size: 16px; color: rgba(107,91,79,0.7); text-align: center; }
+
+      /* S5 — Venn */
+      .venn-wrap { position: relative; width: 640px; height: 380px; margin-top: 16px; }
+      .venn-circle { position: absolute; width: 320px; height: 320px; border-radius: 9999px; mix-blend-mode: multiply; opacity: 0.85; display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 500; color: #fff; letter-spacing: 0.04em; }
+      .venn-c { left: 0; top: 0; background: rgba(201,168,118,0.85); }
+      .venn-a { right: 0; top: 0; background: rgba(184,160,130,0.85); }
+      .venn-s { left: 50%; bottom: 0; transform: translateX(-50%); background: rgba(138,121,104,0.85); }
+      .venn-stamp { position: absolute; left: 50%; top: 56%; transform: translate(-50%,-50%) rotate(-8deg); border: 4px solid var(--gold); color: var(--gold); padding: 8px 24px; border-radius: 8px; font-size: 24px; font-weight: 500; background: var(--cream); z-index: 2; opacity: 0; }
+      .cas-compare { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; font-size: 24px; }
+      .cas-compare .bad { color: var(--red); text-decoration: line-through; }
+      .cas-compare .good { color: var(--gold); font-weight: 500; }
+
+      /* S6 — Matrix */
+      .matrix { display: grid; grid-template-columns: 50px repeat(5, 70px); grid-template-rows: 50px repeat(5, 56px); gap: 5px; margin-top: 28px; }
+      .matrix .cell { display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 500; border-radius: 6px; }
+      .matrix .head { color: rgba(107,91,79,0.7); font-size: 18px; }
+      .matrix .data { background: rgba(232,220,198,0.5); color: var(--beige-dark); }
+      .matrix .data[data-v="3"] { background: var(--gold); color: #fff; }
+      .matrix .data[data-v="2"] { background: rgba(201,168,118,0.5); color: var(--beige-dark); }
+      .matrix .data[data-v="1"] { background: rgba(232,220,198,0.7); }
+      .matrix .data[data-v="0"] { background: rgba(232,220,198,0.4); color: rgba(107,91,79,0.5); }
+      .matrix .data[data-v="F"] { background: rgba(200,80,80,0.18); color: var(--red); font-weight: 500; }
+      .target { margin-top: 24px; }
+      .target .big { font-size: 48px; font-weight: 500; color: var(--gold); }
+      .target .label { font-size: 18px; color: rgba(107,91,79,0.7); letter-spacing: 0.04em; }
+      .cta-pill { display: inline-block; background: var(--gold); color: #fff; padding: 22px 44px; border-radius: 9999px; font-size: 26px; font-weight: 500; margin-top: 20px; box-shadow: 0 10px 30px -10px rgba(201,168,118,0.5); }
+
+      /* subtitle pill */
+      #subtitle-pill { position: absolute; left: 50%; bottom: 200px; transform: translateX(-50%); background: rgba(15,10,6,0.85); border: 1.5px solid var(--gold); border-radius: 9999px; padding: 18px 32px; max-width: 960px; text-align: center; color: #fff; font-size: 36px; font-weight: 500; line-height: 1.3; white-space: pre-line; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="85.2" data-width="1080" data-height="1920">
+      <audio id="voice-audio" class="clip" src="./assets/voice.m4a" data-start="0" data-duration="85.2" data-track-index="0" data-volume="1"></audio>
+
+      <!-- S1 -->
+      <div id="s1" class="scene bg-gradient clip" data-start="0" data-duration="11.96" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s1-eyebrow eyebrow">CORE FAILURE</div>
+        <span class="s1-rule gold-rule"></span>
+        <h2 class="s1-q">"42점인데<br/>디플로마를 못 받았어요."</h2>
+        <div style="position: relative; margin-top: 32px; display: inline-block;">
+          <span class="shock-num s1-num">42</span>
+          <span class="shock-x s1-x">✕</span>
+        </div>
+        <div class="shock-stamp s1-stamp">DIPLOMA · 0</div>
+      </div>
+
+      <!-- S2 -->
+      <div id="s2" class="scene bg-gradient clip" data-start="11.96" data-duration="11.27" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s2-eyebrow eyebrow">SCORE STRUCTURE · 45 PT</div>
+        <span class="s2-rule gold-rule"></span>
+        <h2 class="s2-h2">디플로마 점수 구조</h2>
+        <div class="decompose-stack">
+          <div class="s2-d45"><div class="dnum">45</div><div class="dlabel">TOTAL · MAX</div></div>
+          <div class="s2-eq dop">=</div>
+          <div style="display: flex; gap: 32px; align-items: center;">
+            <div class="s2-d42"><div class="dnum small">42</div><div class="dlabel">6 SUBJECTS</div></div>
+            <div class="s2-plus dop">+</div>
+            <div class="s2-d3"><div class="dnum small">3</div><div class="dlabel">TOK + EE</div></div>
+          </div>
+        </div>
+        <div class="gate-card s2-gate">
+          <div class="ico">⚑</div>
+          <div>
+            <div class="lbl">CAS</div>
+            <div class="stat">점수 없음 · <span class="pf">PASS / FAIL 게이트</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S3 (DARK) -->
+      <div id="s3" class="scene bg-dark dark clip" data-start="23.24" data-duration="18.0" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="floating-qs">
+          <span class="fq q1 s3-q1">"How do we know?"</span>
+          <span class="fq q2 s3-q2">"Who decides truth?"</span>
+          <span class="fq q3 s3-q3">"What is evidence?"</span>
+          <span class="fq q4 s3-q4">"Why this, not that?"</span>
+        </div>
+        <div class="s3-eyebrow eyebrow">TOK · THEORY OF KNOWLEDGE</div>
+        <span class="s3-rule gold-rule"></span>
+        <h2 class="s3-h2">"우리는 어떻게 아는가"</h2>
+        <div class="tok-cards">
+          <div class="tok-card s3-c1">
+            <div>
+              <div class="label">ESSAY</div>
+              <div class="num"><span id="s3-n1">0</span></div>
+              <div class="unit">words</div>
+            </div>
+            <div class="frac">⅔</div>
+          </div>
+          <div class="tok-card s3-c2">
+            <div>
+              <div class="label">EXHIBITION</div>
+              <div class="num"><span id="s3-n2">0</span></div>
+              <div class="unit">words</div>
+            </div>
+            <div class="frac">⅓</div>
+          </div>
+        </div>
+        <div class="tok-foot s3-foot">미리 답을 외울 수 없습니다 · 2년 누적 사고가 답입니다</div>
+      </div>
+
+      <!-- S4 -->
+      <div id="s4" class="scene bg-gradient clip" data-start="41.24" data-duration="18.68" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s4-eyebrow eyebrow">EE · EXTENDED ESSAY</div>
+        <span class="s4-rule gold-rule"></span>
+        <h2 class="s4-h2">대학원 수준의<br/>독립 연구</h2>
+        <div class="ee-num"><span id="s4-num">0</span></div>
+        <div class="ee-unit">WORDS · 1 YEAR</div>
+        <div class="timeline-wrap s4-timeline">
+          <div class="timeline-bar">
+            <div class="tl-seg s4-seg1">11학년<br/>1학기</div>
+            <div class="tl-seg summer s4-seg2">11학년 여름<br/>초고 70%</div>
+            <div class="tl-seg s4-seg3">12학년<br/>1학기</div>
+          </div>
+          <div class="tl-labels"><span>주제 확정</span><span style="color: var(--gold); font-weight: 500;">결정적 시기</span><span>최종 제출</span></div>
+        </div>
+      </div>
+
+      <!-- S5 -->
+      <div id="s5" class="scene bg-gradient clip" data-start="59.92" data-duration="15.14" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s5-eyebrow eyebrow">CAS · 균형 + 성찰</div>
+        <span class="s5-rule gold-rule"></span>
+        <h2 class="s5-h2">균형, 그리고 성찰</h2>
+        <div class="venn-wrap">
+          <div class="venn-circle venn-c s5-c">C</div>
+          <div class="venn-circle venn-a s5-a">A</div>
+          <div class="venn-circle venn-s s5-s">S</div>
+          <div class="venn-stamp s5-stamp">REFLECTION</div>
+        </div>
+        <div class="cas-compare s5-compare">
+          <div class="bad">시간만 채우기</div>
+          <div class="good">→ 성찰의 기록</div>
+        </div>
+      </div>
+
+      <!-- S6 -->
+      <div id="s6" class="scene bg-gradient clip" data-start="75.06" data-duration="10.14" data-track-index="1">
+        <img class="logo" src="./assets/logo.svg" alt="" />
+        <div class="s6-eyebrow eyebrow">TOK × EE · BONUS</div>
+        <span class="s6-rule gold-rule"></span>
+        <h2 class="s6-h2">최대 <span class="gold">+3점</span> 보너스</h2>
+        <div class="matrix s6-matrix">
+          <div class="cell head"></div>
+          <div class="cell head">A</div><div class="cell head">B</div><div class="cell head">C</div><div class="cell head">D</div><div class="cell head">E</div>
+          <div class="cell head">A</div>
+          <div class="cell data" data-v="3">3</div><div class="cell data" data-v="3">3</div><div class="cell data" data-v="2">2</div><div class="cell data" data-v="2">2</div><div class="cell data" data-v="F">F</div>
+          <div class="cell head">B</div>
+          <div class="cell data" data-v="3">3</div><div class="cell data" data-v="2">2</div><div class="cell data" data-v="2">2</div><div class="cell data" data-v="1">1</div><div class="cell data" data-v="F">F</div>
+          <div class="cell head">C</div>
+          <div class="cell data" data-v="2">2</div><div class="cell data" data-v="2">2</div><div class="cell data" data-v="1">1</div><div class="cell data" data-v="0">0</div><div class="cell data" data-v="F">F</div>
+          <div class="cell head">D</div>
+          <div class="cell data" data-v="2">2</div><div class="cell data" data-v="1">1</div><div class="cell data" data-v="0">0</div><div class="cell data" data-v="0">0</div><div class="cell data" data-v="F">F</div>
+          <div class="cell head">E</div>
+          <div class="cell data" data-v="F">F</div><div class="cell data" data-v="F">F</div><div class="cell data" data-v="F">F</div><div class="cell data" data-v="F">F</div><div class="cell data" data-v="F">F</div>
+        </div>
+        <div class="target s6-target">
+          <div class="big">A · B 목표</div>
+          <div class="label">TOK · EE 두 과목 모두</div>
+        </div>
+        <div class="cta-pill s6-pill">아이비솔루션 블로그 →</div>
+      </div>
+
+      <div id="subtitle-pill" class="clip" data-start="0" data-duration="85.2" data-track-index="9"></div>
+    </div>
+
+    <script>
+      const SUBS = [
+        [0.00,   4.04,  '"42점인데, 디플로마를\n못 받았어요."'],
+        [4.04,   6.54,  '말이 안 되는 것 같지만,\n진짜입니다.'],
+        [6.54,  11.96,  '6과목 만점이어도 Core가\n무너지면 디플로마는 0.'],
+        [11.96, 16.13,  '디플로마 총 45점 만점.\n6과목 42점,'],
+        [16.13, 19.82,  'TOK · EE 보너스 3점,'],
+        [19.82, 23.24,  'CAS는 P/F 게이트입니다.'],
+        [23.24, 27.24,  'TOK는 지식이론.\n"우리는 어떻게 아는가"'],
+        [27.24, 32.24,  '평가는 두 가지.\n에세이 1,600단어 = ⅔'],
+        [32.24, 37.50,  '전시회 950단어 = ⅓\n미리 답 외울 수 없습니다.'],
+        [37.50, 41.24,  '2년 수업 참여가\n유일한 길.'],
+        [41.24, 47.12,  'EE는 4,000단어 독립 연구.\n대학원 수준의 논문.'],
+        [47.12, 51.00,  '주제 선정부터 결론까지\n1년에 걸쳐 혼자 완성.'],
+        [51.00, 52.88,  '핵심은 11학년 여름.'],
+        [52.88, 59.92,  '여름에 70% 못 끝내면\nIA와 겹쳐 무너집니다.'],
+        [59.92, 64.22,  'CAS는 창의·활동·봉사 균형.\n점수는 없습니다.'],
+        [64.22, 67.80,  '하지만 통과 못 하면\n디플로마도 없습니다.'],
+        [67.80, 71.80,  '"시간만 채우면 된다"\n가장 흔한 실수.'],
+        [71.80, 75.06,  'CAS는 시간 인증이 아니라\n성찰의 기록입니다.'],
+        [75.06, 80.86,  'TOK·EE 조합 최대 +3점.\n둘 다 A·B 목표로.'],
+        [80.86, 85.20,  'Core 3종 전체 가이드는\n아이비솔루션 블로그에서.'],
+      ];
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const pill = document.getElementById('subtitle-pill');
+      tl.set(pill, { opacity: 0, text: '' }, 0);
+      SUBS.forEach((cue, i) => {
+        const [start, end, txt] = cue;
+        tl.call(() => { pill.textContent = txt; }, null, start);
+        tl.to(pill, { opacity: 1, duration: 0.12 }, start);
+        if (i === SUBS.length - 1) {
+          tl.to(pill, { opacity: 0, duration: 0.4 }, end - 0.4);
+        }
+      });
+
+      // S1
+      tl.from('#s1 .s1-eyebrow', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 0.2);
+      tl.from('#s1 .s1-rule',    { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 0.5);
+      tl.from('#s1 .s1-q',       { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 0.8);
+      tl.from('#s1 .s1-num',     { opacity: 0, scale: 1.4, duration: 0.7, ease: 'back.out(1.6)' }, 4.0);
+      tl.to  ('#s1 .s1-x',       { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2)' }, 6.6);
+      tl.to  ('#s1 .s1-num',     { x: -8, duration: 0.06, repeat: 5, yoyo: true, ease: 'power2.inOut' }, 6.7);
+      tl.from('#s1 .s1-stamp',   { opacity: 0, scale: 1.4, rotate: -20, duration: 0.5, ease: 'back.out(1.8)' }, 7.3);
+
+      // S2
+      tl.from('#s2 .s2-eyebrow', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 12.2);
+      tl.from('#s2 .s2-rule',    { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 12.4);
+      tl.from('#s2 .s2-h2',      { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 12.6);
+      tl.from('#s2 .s2-d45',     { opacity: 0, scale: 0.85, duration: 0.6, ease: 'back.out(1.6)' }, 13.0);
+      tl.from('#s2 .s2-eq',      { opacity: 0, duration: 0.4, ease: 'power3.out' }, 14.4);
+      tl.from('#s2 .s2-d42',     { opacity: 0, x: -20, duration: 0.5, ease: 'power3.out' }, 14.5);
+      tl.from('#s2 .s2-plus',    { opacity: 0, duration: 0.4, ease: 'power3.out' }, 16.4);
+      tl.from('#s2 .s2-d3',      { opacity: 0, x: 20, duration: 0.5, ease: 'power3.out' }, 16.5);
+      tl.from('#s2 .s2-gate',    { opacity: 0, y: 20, duration: 0.6, ease: 'back.out(1.4)' }, 19.9);
+
+      // S3
+      tl.from('#s3 .s3-eyebrow', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 23.5);
+      tl.from('#s3 .s3-rule',    { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 23.7);
+      tl.from('#s3 .s3-h2',      { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 24.0);
+      tl.from('#s3 .s3-q1', { opacity: 0, y: -20, duration: 1.0, ease: 'power2.out' }, 24.5);
+      tl.from('#s3 .s3-q2', { opacity: 0, y: -20, duration: 1.0, ease: 'power2.out' }, 24.8);
+      tl.from('#s3 .s3-q3', { opacity: 0, y: -20, duration: 1.0, ease: 'power2.out' }, 25.1);
+      tl.from('#s3 .s3-q4', { opacity: 0, y: -20, duration: 1.0, ease: 'power2.out' }, 25.4);
+      tl.to('#s3 .fq', { y: '+=8', duration: 4, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 26);
+      tl.from('#s3 .s3-c1', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 27.5);
+      tl.from('#s3 .s3-c2', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 32.5);
+      const t1 = { v: 0 }; tl.to(t1, { v: 1600, duration: 1.4, ease: 'power2.out',
+        onUpdate: () => document.getElementById('s3-n1').textContent = Math.round(t1.v).toLocaleString() }, 28.0);
+      const t2 = { v: 0 }; tl.to(t2, { v: 950, duration: 1.4, ease: 'power2.out',
+        onUpdate: () => document.getElementById('s3-n2').textContent = Math.round(t2.v).toLocaleString() }, 33.0);
+      tl.from('#s3 .s3-foot', { opacity: 0, y: 16, duration: 0.6, ease: 'power3.out' }, 37.5);
+
+      // S4
+      tl.from('#s4 .s4-eyebrow', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 41.5);
+      tl.from('#s4 .s4-rule',    { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 41.7);
+      tl.from('#s4 .s4-h2',      { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 41.9);
+      tl.from('#s4 .ee-num',     { opacity: 0, scale: 0.85, duration: 0.6, ease: 'back.out(1.6)' }, 43.0);
+      const t3 = { v: 0 }; tl.to(t3, { v: 4000, duration: 1.5, ease: 'power2.out',
+        onUpdate: () => document.getElementById('s4-num').textContent = Math.round(t3.v).toLocaleString() }, 43.4);
+      tl.to  ('#s4 .ee-num',     { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.inOut' }, 45.2);
+      tl.from('#s4 .ee-unit',    { opacity: 0, y: 12, duration: 0.5, ease: 'power3.out' }, 45.4);
+      tl.from('#s4 .s4-timeline',{ opacity: 0, y: 20, duration: 0.6, ease: 'power3.out' }, 51.5);
+      tl.from('#s4 .s4-seg1',    { scaleX: 0, transformOrigin: 'left', duration: 0.5, ease: 'power3.out' }, 51.8);
+      tl.from('#s4 .s4-seg2',    { scaleX: 0, transformOrigin: 'left', duration: 0.6, ease: 'power3.out' }, 52.4);
+      tl.from('#s4 .s4-seg3',    { scaleX: 0, transformOrigin: 'left', duration: 0.5, ease: 'power3.out' }, 53.1);
+      tl.to  ('#s4 .s4-seg2',    { scale: 1.04, duration: 0.3, yoyo: true, repeat: 3, ease: 'power2.inOut' }, 53.5);
+
+      // S5
+      tl.from('#s5 .s5-eyebrow', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 60.2);
+      tl.from('#s5 .s5-rule',    { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 60.4);
+      tl.from('#s5 .s5-h2',      { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 60.6);
+      tl.from('#s5 .s5-c',       { opacity: 0, x: -120, duration: 0.7, ease: 'power3.out' }, 61.0);
+      tl.from('#s5 .s5-a',       { opacity: 0, x:  120, duration: 0.7, ease: 'power3.out' }, 61.2);
+      tl.from('#s5 .s5-s',       { opacity: 0, y:  120, duration: 0.7, ease: 'power3.out' }, 61.4);
+      tl.to  ('#s5 .s5-stamp',   { opacity: 1, scale: 1.0, duration: 0.5, ease: 'back.out(1.8)' }, 64.4);
+      tl.from('#s5 .s5-compare', { opacity: 0, y: 16, duration: 0.6, ease: 'power3.out' }, 67.8);
+
+      // S6
+      tl.from('#s6 .s6-eyebrow', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 75.3);
+      tl.from('#s6 .s6-rule',    { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 75.5);
+      tl.from('#s6 .s6-h2',      { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, 75.7);
+      tl.from('#s6 .matrix .cell', { opacity: 0, scale: 0.7, duration: 0.35, ease: 'back.out(1.4)', stagger: 0.04 }, 76.5);
+      tl.from('#s6 .s6-target',  { opacity: 0, y: 12, duration: 0.5, ease: 'power3.out' }, 80.7);
+      tl.from('#s6 .s6-pill',    { opacity: 0, y: 20, scale: 0.95, duration: 0.7, ease: 'back.out(1.4)' }, 81.5);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

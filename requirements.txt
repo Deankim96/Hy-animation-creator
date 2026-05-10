@@ -1,0 +1,5 @@
+# Hyperframe Animation pipeline — Python helper deps
+# Whisper는 whisper.cpp 로컬 실행이므로 Python 의존성 아님
+pysrt>=1.1.2
+pyyaml>=6.0
+ffmpeg-python>=0.2.0

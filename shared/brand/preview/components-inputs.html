@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--cream-white);color:var(--beige-dark);}
+  .wrap{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;}
+  input,select,textarea{font-family:var(--font-sans);font-size:14px;padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,0.1);background:#F3F3F5;color:var(--beige-dark);outline:none;transition:all 200ms;}
+  input:focus,select:focus,textarea:focus{background:#fff;border-color:#C9A876;box-shadow:0 0 0 3px rgba(201,168,118,0.15);}
+  .hint{font-size:11px;color:var(--fg-soft);}
+  .search{position:relative;}
+  .search input{padding-left:38px;width:100%;box-sizing:border-box;}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--fg-soft);}
+</style></head><body><div class="wrap">
+  <label>이름<input placeholder="홍길동"><span class="hint">학부모 또는 학생 본인 이름</span></label>
+  <label>이메일<input type="email" placeholder="you@ibsolution.co.kr"></label>
+  <label>학년<select><option>DP1</option><option>DP2</option><option>MYP5</option></select></label>
+  <label>검색<div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="과목 또는 강사 검색..."></div></label>
+</div></body></html>
